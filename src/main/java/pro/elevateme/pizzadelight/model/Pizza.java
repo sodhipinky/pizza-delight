@@ -22,7 +22,7 @@ public class Pizza {
 
     private String description;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "pizza_toppings", joinColumns = @JoinColumn(name = "pizza_id"))
     @Column(name = "topping")
     private List<String> toppings = new ArrayList<>();

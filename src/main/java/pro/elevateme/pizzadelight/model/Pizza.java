@@ -13,4 +13,8 @@ public record Pizza(
 ) {
     public Pizza {
     }
+
+    public Pizza() {
+        this(0L, "", "", new String[]{}, 0.0);
+    }
 }

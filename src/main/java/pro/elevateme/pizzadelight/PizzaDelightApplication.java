@@ -9,5 +9,4 @@ public class PizzaDelightApplication {
     public static void main(String[] args) {
         SpringApplication.run(PizzaDelightApplication.class, args);
     }
-
 }

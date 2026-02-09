@@ -11,4 +11,6 @@ public record Pizza(
         String[] toppings,
         double price
 ) {
+    public Pizza {
+    }
 }

@@ -1,0 +1,32 @@
+type Pizza {
+    id: ID!
+    name: String!
+    description: String
+    toppings: [String!]!
+    price: Float!
+}
+
+type Query {
+    allPizzas: [Pizza!]!
+    pizzaById(id: ID!): Pizza
+}
+
+type Mutation {
+    createPizza(input: CreatePizzaInput!): Pizza!
+    updatePizza(id: ID!, input: UpdatePizzaInput!): Pizza!
+    deletePizza(id: ID!): Boolean!
+}
+
+input CreatePizzaInput {
+    name: String!
+    description: String
+    toppings: [String!]
+    price: Float!
+}
+
+input UpdatePizzaInput {
+    name: String!
+    description: String
+    toppings: [String!]
+    price: Float!
+}

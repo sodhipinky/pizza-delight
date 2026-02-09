@@ -8,6 +8,7 @@ class PizzaDelightApplicationTests {
 
     @Test
     void contextLoads() {
+        // Verifies that the Spring application context starts up without errors.
+        // This catches configuration mistakes, missing beans, and circular dependencies.
     }
-
 }

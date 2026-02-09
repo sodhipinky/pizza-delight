@@ -1,30 +1,44 @@
 package pro.elevateme.pizzadelight.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 @Entity
-public final class Pizza {
-    @Id
-    private Long id;
-    private String name;
-    private String description;
-    private List<String> toppings;
-    private double price;
+public class Pizza {
 
-    public Pizza(Long id, String name, String description, List<String> toppings, double price) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.toppings = toppings;
-        this.price = price;
-    }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Pizza name is required")
+    private String name;
+
+    private String description;
+
+    @ElementCollection
+    @CollectionTable(name = "pizza_toppings", joinColumns = @JoinColumn(name = "pizza_id"))
+    @Column(name = "topping")
+    private List<String> toppings = new ArrayList<>();
+
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be positive")
+    private BigDecimal price;
 
     public Pizza() {
-        this(0L, "", "", List.of(), 0.0);
+    }
+
+    public Pizza(String name, String description, List<String> toppings, BigDecimal price) {
+        this.name = name;
+        this.description = description;
+        this.toppings = toppings != null ? toppings : new ArrayList<>();
+        this.price = price;
     }
 
     public Long getId() {
@@ -59,39 +73,29 @@ public final class Pizza {
         this.toppings = toppings;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
-        var that = (Pizza) obj;
-        return Objects.equals(this.id, that.id) &&
-                Objects.equals(this.name, that.name) &&
-                Objects.equals(this.description, that.description) &&
-                Objects.equals(this.toppings, that.toppings) &&
-                Double.doubleToLongBits(this.price) == Double.doubleToLongBits(that.price);
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Pizza pizza = (Pizza) o;
+        return Objects.equals(id, pizza.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description, toppings, price);
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
-        return "Pizza[" +
-                "id=" + id + ", " +
-                "name=" + name + ", " +
-                "description=" + description + ", " +
-                "toppings=" + toppings + ", " +
-                "price=" + price + ']';
+        return "Pizza{id=" + id + ", name='" + name + "', price=" + price + "}";
     }
-
 }

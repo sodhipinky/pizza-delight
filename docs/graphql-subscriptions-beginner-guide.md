@@ -72,7 +72,7 @@ This is the regular CRUD path:
 
 1. Client sends create/read/update/delete request.
 2. Controller delegates to `PizzaService`.
-3. Service calls repository.
+3. Service calls the repository.
 4. Repository talks to DB.
 5. For create/update/delete, service publishes an event.
 6. Controller returns normal API response.
@@ -249,7 +249,7 @@ Why service layer is correct place:
 ## Core Reactive Terms (Quick Reference)
 
 1. `Publisher`: source of asynchronous data.
-2. `Flux<T>`: stream of 0..N items over time.
+2. `Flux<T>`: stream of 0-N items over time.
 3. `Sink`: imperative API to push items into a reactive stream.
 4. `Sinks.Many<T>`: sink variant for many values.
 5. `Hot stream`: stream emits independent of new subscribers.

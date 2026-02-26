@@ -242,7 +242,7 @@ flowchart TD
     C -- No --> E[Throw PizzaNotFoundException]
     E --> F1[REST Controller]
     E --> F2[GraphQL Controller]
-    F1 --> G1[@ResponseStatus NOT_FOUND -> HTTP 404]
+  F1 --> G1[ResponseStatus NOT_FOUND -> HTTP 404]
 F2 --> G2[GraphqlExceptionHandler maps to ErrorType.NOT_FOUND]
 ```
 

@@ -10,6 +10,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Represents the pizza aggregate persisted by JPA and validated at API boundaries.
+ *
+ * <p>ADR Summary: Decision: keep pizza as a mutable JPA entity for straightforward CRUD persistence; Approach:
+ * map toppings as an eager element collection to keep reads simple for API clients.</p>
+ *
+ * <p>AI Prompt: "Discuss tradeoffs of using @ElementCollection(fetch = EAGER) for toppings in this model."</p>
+ */
 @Entity
 public class Pizza {
 
@@ -31,9 +39,20 @@ public class Pizza {
     @Positive(message = "Price must be positive")
     private BigDecimal price;
 
+    /**
+     * Required by JPA for entity instantiation.
+     */
     public Pizza() {
     }
 
+    /**
+     * Constructs a pizza aggregate with defensive handling for nullable toppings.
+     *
+     * @param name        pizza display name
+     * @param description pizza description text
+     * @param toppings    topping list, defaults to empty when null
+     * @param price       pizza sale price
+     */
     public Pizza(String name, String description, List<String> toppings, BigDecimal price) {
         this.name = name;
         this.description = description;
@@ -81,6 +100,12 @@ public class Pizza {
         this.price = price;
     }
 
+    /**
+     * Compares entities by identifier equality.
+     *
+     * @param o compared object
+     * @return {@code true} when identifiers match
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -89,11 +114,21 @@ public class Pizza {
         return Objects.equals(id, pizza.id);
     }
 
+    /**
+     * Computes hash code using identifier.
+     *
+     * @return hash code for entity identity semantics
+     */
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
     }
 
+    /**
+     * Builds concise diagnostic representation.
+     *
+     * @return log-friendly pizza summary
+     */
     @Override
     public String toString() {
         return "Pizza{id=" + id + ", name='" + name + "', price=" + price + "}";

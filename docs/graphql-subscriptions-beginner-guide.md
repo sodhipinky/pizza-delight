@@ -212,6 +212,13 @@ Three sinks exist for clear typing:
 
 File: `src/main/java/pro/elevateme/pizzadelight/controller/PizzaSubscriptionController.java`
 
+Why a separate controller for subscriptions:
+
+1. Subscriptions are long-lived streams, while queries/mutations are request-response operations.
+2. Keeping them separate makes architecture easier to understand and maintain.
+3. Subscription controller depends on event streams, not CRUD orchestration logic.
+4. This separation keeps class responsibilities focused and avoids controller bloat.
+
 What it does:
 
 1. Declares GraphQL subscription resolvers via `@SubscriptionMapping`.

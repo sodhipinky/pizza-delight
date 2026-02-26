@@ -17,6 +17,12 @@ type Mutation {
     deletePizza(id: ID!): Boolean!
 }
 
+type Subscription {
+    pizzaCreated: Pizza!
+    pizzaUpdated: Pizza!
+    pizzaDeleted: ID!
+}
+
 input CreatePizzaInput {
     name: String!
     description: String
